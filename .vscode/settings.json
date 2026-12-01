@@ -1,0 +1,14 @@
+{
+    // Lets you set breakpoints in .odin files with the C/C++ / LLDB debuggers
+    "debug.allowBreakpointsEverywhere": true,
+    "files.eol": "\n",
+    "[odin]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 4
+    },
+    "VsCodeTaskButtons.tasks": [
+    { "label": "$(play) Build + Run", "task": "odin: build + run" },
+    { "label": "$(rocket) Build + Run Release", "task": "odin: build + run (release)" },
+    { "label": "$(pencil) AOC day", "task": "aoc: new day" }
+]
+}

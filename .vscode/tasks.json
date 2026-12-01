@@ -1,0 +1,101 @@
+{
+    // All tasks act on the day folder of the .odin file you currently have open.
+    // Binaries go to bin/<dayNN>(.exe) so day folders stay clean.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "odin: build",
+            "type": "shell",
+            "command": "odin",
+            "args": ["build", "${fileDirname}", "-debug", "-out:${workspaceFolder}/bin/${fileDirnameBasename}"],
+            "windows": {
+                "args": ["build", "${fileDirname}", "-debug", "-out:${workspaceFolder}/bin/${fileDirnameBasename}.exe"]
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "silent", "clear": true },
+            "problemMatcher": {
+                "owner": "odin",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+):(\\d+)\\)\\s+(Error|Syntax Error|Warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            }
+        },
+        {
+            "label": "odin: build + run",
+            "type": "shell",
+            "command": "odin",
+            "args": ["run", "${fileDirname}", "-debug", "-out:${workspaceFolder}/bin/${fileDirnameBasename}"],
+            "windows": {
+                "args": ["run", "${fileDirname}", "-debug", "-out:${workspaceFolder}/bin/${fileDirnameBasename}.exe"]
+            },
+            "group": "build",
+            "presentation": { "reveal": "always", "focus": true, "clear": true },
+            "problemMatcher": {
+                "owner": "odin",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+):(\\d+)\\)\\s+(Error|Syntax Error|Warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            }
+        },
+        {
+            "label": "odin: build + run (example)",
+            "type": "shell",
+            "command": "odin",
+            "args": ["run", "${fileDirname}", "-debug", "-define:EXAMPLE=true", "-out:${workspaceFolder}/bin/${fileDirnameBasename}"],
+            "windows": {
+                "args": ["run", "${fileDirname}", "-debug", "-define:EXAMPLE=true", "-out:${workspaceFolder}/bin/${fileDirnameBasename}.exe"]
+            },
+            "group": "build",
+            "presentation": { "reveal": "always", "focus": true, "clear": true },
+            "problemMatcher": {
+                "owner": "odin",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+):(\\d+)\\)\\s+(Error|Syntax Error|Warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            }
+        },
+        {
+            "label": "odin: build + run (release)",
+            "type": "shell",
+            "command": "odin",
+            "args": ["run", "${fileDirname}", "-o:speed", "-out:${workspaceFolder}/bin/${fileDirnameBasename}"],
+            "windows": {
+                "args": ["run", "${fileDirname}", "-o:speed", "-out:${workspaceFolder}/bin/${fileDirnameBasename}.exe"]
+            },
+            "group": "build",
+            "presentation": { "reveal": "always", "focus": true, "clear": true },
+            "problemMatcher": {
+                "owner": "odin",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(.*)\\((\\d+):(\\d+)\\)\\s+(Error|Syntax Error|Warning):\\s+(.*)$",
+                    "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+                }
+            }
+        },
+        {
+            "label": "aoc: new day",
+            "type": "shell",
+            "command": "cp -r _template day${input:day}",
+            "windows": {
+                "command": "Copy-Item -Recurse _template day${input:day}"
+            },
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "silent" },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day number, two digits (e.g. 02)"
+        }
+    ]
+}

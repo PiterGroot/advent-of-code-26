@@ -1,0 +1,27 @@
+{
+    // F5 builds the day of the open .odin file in debug mode, then debugs it.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Windows — needs the Microsoft C/C++ extension (ms-vscode.cpptools)
+            "name": "Debug current day (Windows)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/${fileDirnameBasename}.exe",
+            "args": [],
+            "cwd": "${fileDirname}",
+            "preLaunchTask": "odin: build",
+            "console": "integratedTerminal"
+        },
+        {
+            // Linux / macOS — needs the CodeLLDB extension (vadimcn.vscode-lldb)
+            "name": "Debug current day (LLDB)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/${fileDirnameBasename}",
+            "args": [],
+            "cwd": "${fileDirname}",
+            "preLaunchTask": "odin: build"
+        }
+    ]
+}
